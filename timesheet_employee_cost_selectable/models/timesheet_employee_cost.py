@@ -11,7 +11,7 @@ class TimesheetEmployeeCost(models.Model):
     _order = "sequence"
 
     active = fields.Boolean(default=True)
-    sequence = fields.Integer("Sequence", default=10)
+    sequence = fields.Integer(default=10)
     name = fields.Char(
         string="Description",
         required=True,
@@ -19,19 +19,16 @@ class TimesheetEmployeeCost(models.Model):
         copy=False,
     )
     employee_cost = fields.Monetary(
-        string="Employee Cost",
         currency_field="currency_id",
         required=True,
         default=0.0,
     )
     currency_id = fields.Many2one(
         comodel_name="res.currency",
-        string="Currency",
         default=lambda self: self.env.user.company_id.currency_id,
         readonly=True,
     )
     full_name = fields.Char(
-        string="Full Name",
         compute="_compute_full_name",
         store=True,
     )
@@ -39,4 +36,4 @@ class TimesheetEmployeeCost(models.Model):
     @api.depends("name", "employee_cost")
     def _compute_full_name(self):
         for cost in self:
-            cost.full_name = "{} ({}€)".format(cost.name, cost.employee_cost)
+            cost.full_name = f"{cost.name} ({cost.employee_cost}€)"

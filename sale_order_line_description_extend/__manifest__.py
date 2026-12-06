@@ -5,7 +5,7 @@
     "version": "15.0.1.0.0",
     "category": "Sales Management",
     "author": "Bilbonet",
-    "website": "https://github.com/OCA/account-financial-reporting",
+    "website": "https://github.com/Bilbonet/bilbonet-odoo",
     "license": "AGPL-3",
     "depends": ["sale"],
     "data": [

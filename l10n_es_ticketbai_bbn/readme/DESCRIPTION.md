@@ -1,9 +1,4 @@
-Este módulo añade las siguientes mejoras en el módulo Ticketbai:
+This module extends TicketBAI invoice handling:
 
-# Mejoras
-
-### Vista formulario facturas ticketbai
-
-- Las facturas en estado error añadimos los botones para solo cambiar nel estado a
-  "enviada" o "cancelada".
-- Mostramos la respues del envío.
+- Invoices in error can be marked as sent or cancelled.
+- The submission response is displayed on the invoice form.

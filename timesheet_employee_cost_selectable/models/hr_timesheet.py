@@ -30,7 +30,7 @@ class AccountAnalyticLine(models.Model):
             sudo_self = (
                 self.sudo()
             )  # this creates only one env for all operation that required sudo()
-            # (re)compute the amount (depending on unit_amount, employee_id for the cost, and account_id for currency)
+            # Recompute the amount using time, employee cost, and account currency.
             for timesheet in sudo_self:
                 cost = timesheet._employee_timesheet_cost()
                 amount = -timesheet.unit_amount * cost

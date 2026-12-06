@@ -9,7 +9,7 @@
     "version": "15.0.1.0.0",
     "development_status": "Alpha",
     "category": "Human Resources",
-    "website": "https://github.com/OCA/account-financial-reporting",
+    "website": "https://github.com/Bilbonet/bilbonet-odoo",
     "author": "Jesus Ramiro, Bilbonet",
     "maintainers": ["Bilbonet"],
     "license": "AGPL-3",

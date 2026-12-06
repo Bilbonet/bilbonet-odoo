@@ -1,11 +1,11 @@
 from odoo import _, fields, models
 
 
-class assign_followers_settings(models.Model):
+class AssignFollowersSettings(models.Model):
     _name = "assign.followers.settings"
     _description = "Settings for Assign and Remove followers to a Record"
 
-    name = fields.Char("Name", size=128)
+    name = fields.Char(size=128)
     model_id = fields.Many2one("ir.model", "Model")
     ref_ir_act_window = fields.Many2one(
         "ir.actions.act_window",
@@ -26,7 +26,6 @@ class assign_followers_settings(models.Model):
         action_obj = self.env["ir.actions.act_window"].sudo()
 
         for template in self:
-            template.model_id.model
             model_data_id = self.env["ir.model.data"].check_object_reference(
                 "assign_followers", "view_assign_followers"
             )[1]
@@ -62,10 +61,10 @@ class assign_followers_settings(models.Model):
         for template in self:
             if template.ref_ir_act_window:
                 template.ref_ir_act_window.unlink()
-        return super(assign_followers_settings, self).unlink()
+        return super().unlink()
 
 
-class assign_followers(models.Model):
+class AssignFollowers(models.Model):
     _name = "assign.followers"
     _description = "Assign and Unassign Followers to Record"
 

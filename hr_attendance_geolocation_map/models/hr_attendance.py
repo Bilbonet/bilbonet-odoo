@@ -8,12 +8,10 @@ class HrAttendance(models.Model):
     _inherit = "hr.attendance"
 
     check_in_map_link = fields.Char(
-        string="Check In Map Link",
         compute="_compute_check_in_map_link",
         store=True,
     )
     check_out_map_link = fields.Char(
-        string="Check Out Map Link",
         compute="_compute_check_out_map_link",
         store=True,
     )

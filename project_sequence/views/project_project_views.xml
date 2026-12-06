@@ -47,10 +47,17 @@
             <xpath expr="//field[@name='name']" position="after">
                 <field name="code" />
             </xpath>
-            <xpath expr="//span[@t-if='record.partner_id.value']" position="replace">
-                <span t-if="record.partner_id.value">
-                    <br /><t t-esc="record.partner_id.value" />
-                </span>
+            <xpath expr="//span[@t-if='record.partner_id.value']" position="attributes">
+                <attribute name="class" />
+            </xpath>
+            <xpath
+                expr="//span[@t-if='record.partner_id.value']/span"
+                position="attributes"
+            >
+                <attribute name="t-if">False</attribute>
+            </xpath>
+            <xpath expr="//span[@t-if='record.partner_id.value']/t" position="before">
+                <br />
             </xpath>
             <xpath
                 expr="//t[@t-esc='record.name.value']/parent::span"
