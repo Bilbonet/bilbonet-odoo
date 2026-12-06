@@ -46,7 +46,7 @@ class TicketBAIInvoice(models.Model):
 
     def cancel_and_recreate(self):
         """
-        Cancel and recreates invoices that are in an error state and have a POS order ID.
+        Cancel and recreate invoices in an error state with a POS order ID.
 
         Process of cancel is set by the inherited function, due to this we
         can't t cancel here or call the function before recreate the pos invoice.

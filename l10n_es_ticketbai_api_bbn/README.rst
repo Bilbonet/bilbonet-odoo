@@ -13,38 +13,19 @@ TicketBAI - API BBN
 .. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png
     :target: https://odoo-community.org/page/development-status
     :alt: Alpha
-.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-Bilbonet%2Fbilbonet--odoo-lightgray.png?logo=github
-    :target: https://github.com/Bilbonet/bilbonet-odoo/tree/14.0/l10n_es_ticketbai_api_bbn
+    :target: https://github.com/Bilbonet/bilbonet-odoo/tree/15.0/l10n_es_ticketbai_api_bbn
     :alt: Bilbonet/bilbonet-odoo
 
 |badge1| |badge2| |badge3|
 
-Este módulo añade las siguientes mejoras en el módulo Ticketbai API:
-
-Correcciones
-============
-
-Respuesta factura ticketbai ya registrada
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-- El envío de las facturas ticketbai puede recibir las siguientes
-  contestcioes:
-
-  - TicketBai (Invoice)
-
-    - 005: Invoice already registered -> mark as sent.
-
-  - AnulaTicketBai (Cancellation)
-
-    - 011: Invoice already registered -> mark as sent.
-
-En estos casos la factura se marca como enviada. Corregimso esto y
-marcamos la factura como error para que un responsable revise si la
-facturaq esta realmente registrada o se trata de un error de la
-aplicación que esta repitiendo números.
+This module changes how TicketBAI handles duplicate invoice responses.
+Invoice response 005 and cancellation response 011 are marked as errors,
+so a responsible user can check whether the invoice is already
+registered or an application error repeated its number.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -62,7 +43,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/Bilbonet/bilbonet-odoo/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/Bilbonet/bilbonet-odoo/issues/new?body=module:%20l10n_es_ticketbai_api_bbn%0Aversion:%2014.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/Bilbonet/bilbonet-odoo/issues/new?body=module:%20l10n_es_ticketbai_api_bbn%0Aversion:%2015.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -91,6 +72,6 @@ Current maintainer:
 
 |maintainer-bilbonet| 
 
-This module is part of the `Bilbonet/bilbonet-odoo <https://github.com/Bilbonet/bilbonet-odoo/tree/14.0/l10n_es_ticketbai_api_bbn>`_ project on GitHub.
+This module is part of the `Bilbonet/bilbonet-odoo <https://github.com/Bilbonet/bilbonet-odoo/tree/15.0/l10n_es_ticketbai_api_bbn>`_ project on GitHub.
 
 You are welcome to contribute.
