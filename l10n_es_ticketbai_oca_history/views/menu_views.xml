@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<odoo>
+  <menuitem
+        id="menu_history_root"
+        name="TicketBAI"
+        parent="account.menu_finance_configuration"
+        groups="account.group_account_user"
+        sequence="35"
+    />
+  <menuitem
+        id="menu_history_tbai"
+        name="TicketBAI Invoices"
+        parent="menu_history_root"
+        action="action_history_tbai"
+    />
+  <menuitem
+        id="menu_history_lroe"
+        name="BATUZ / LROE Operations"
+        parent="menu_history_root"
+        action="action_history_lroe"
+    />
+</odoo>
