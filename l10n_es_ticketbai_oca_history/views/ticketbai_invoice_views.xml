@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<odoo>
+  <record id="action_history_attachments_tbai" model="ir.actions.act_window">
+    <field name="name">Attachments</field>
+    <field name="res_model">ir.attachment</field>
+    <field name="view_mode">kanban,tree,form</field>
+    <field
+            name="domain"
+        >[('res_model', '=', 'tbai.invoice'), ('res_id', '=', active_id), ('res_field', '=', False)]</field>
+  </record>
+  <record id="view_history_tbai_tree" model="ir.ui.view">
+    <field name="name">tbai.invoice.history.tree</field>
+    <field name="model">tbai.invoice</field>
+    <field name="arch" type="xml">
+      <tree create="0" edit="0" delete="0">
+        <field name="name" />
+        <field name="company_id" groups="base.group_multi_company" />
+        <field name="expedition_date" />
+        <field name="state" />
+        <field name="tbai_identifier" />
+      </tree>
+    </field>
+  </record>
+  <record id="view_history_tbai_form" model="ir.ui.view">
+    <field name="name">tbai.invoice.history.form</field>
+    <field name="model">tbai.invoice</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0">
+        <header>
+          <button
+                        name="%(action_history_attachments_tbai)d"
+                        type="action"
+                        string="Attachments"
+                    />
+        </header>
+        <sheet>
+          <group>
+            <field name="name" />
+            <field name="company_id" />
+            <field name="state" />
+            <field name="schema" />
+            <field name="tbai_identifier" />
+            <field name="invoice_id" />
+            <field name="cancelled_invoice_id" />
+            <field name="pos_order_id" />
+            <field name="lroe_operation_id" />
+            <field name="expedition_date" />
+            <field name="amount_total" />
+            <field name="datas_fname" invisible="1" />
+            <field name="datas" filename="datas_fname" />
+          </group>
+          <field name="tbai_customer_ids" string="Recipients">
+            <tree create="0" edit="0" delete="0">
+              <field name="name" />
+              <field name="nif" />
+              <field name="identification_number" />
+              <field name="country_code" />
+            </tree>
+          </field>
+          <field name="tbai_response_ids">
+            <tree create="0" edit="0" delete="0">
+              <field name="state" />
+              <field name="xml_fname" />
+              <field name="xml" filename="xml_fname" />
+            </tree>
+            <form create="0" edit="0" delete="0">
+              <sheet>
+                <group>
+                  <field name="state" />
+                  <field name="xml_fname" />
+                  <field name="xml" filename="xml_fname" />
+                </group>
+                <field name="tbai_response_message_ids">
+                  <tree create="0" edit="0" delete="0">
+                    <field name="code" />
+                    <field name="description" />
+                  </tree>
+                </field>
+              </sheet>
+            </form>
+          </field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_history_tbai" model="ir.actions.act_window">
+    <field name="name">TicketBAI Invoices</field>
+    <field name="res_model">tbai.invoice</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <record id="action_history_tbai_tree" model="ir.actions.act_window.view">
+    <field name="sequence" eval="1" />
+    <field name="view_mode">tree</field>
+    <field name="view_id" ref="view_history_tbai_tree" />
+    <field name="act_window_id" ref="action_history_tbai" />
+  </record>
+  <record id="action_history_tbai_form" model="ir.actions.act_window.view">
+    <field name="sequence" eval="2" />
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_history_tbai_form" />
+    <field name="act_window_id" ref="action_history_tbai" />
+  </record>
+</odoo>
