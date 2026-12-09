@@ -7,7 +7,7 @@
     "development_status": "Alpha",
     "category": "Accounting/Localizations",
     "website": "https://github.com/Bilbonet/bilbonet-odoo",
-    "author": "Jesus Ramiro (Bilbonet), Bilbonet",
+    "author": "Bilbonet",
     "maintainers": ["bilbonet"],
     "license": "AGPL-3",
     "depends": ["account", "point_of_sale"],
