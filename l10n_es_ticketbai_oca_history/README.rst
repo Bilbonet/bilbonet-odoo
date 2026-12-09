@@ -113,7 +113,6 @@ Credits
 Authors
 -------
 
-* Jesus Ramiro (Bilbonet)
 * Bilbonet
 
 Contributors
