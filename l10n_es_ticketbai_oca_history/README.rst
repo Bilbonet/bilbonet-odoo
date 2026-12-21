@@ -70,8 +70,8 @@ Before applying this transition to a production database:
    and files are accessible in the history views.
 
 Reinstalling the original TicketBAI modules while this module is
-installed is not supported. This implementation targets Odoo 15 and
-requires separate review for other major versions.
+installed is not supported. This version targets Odoo 16 and requires
+separate review for other major versions.
 
 Uninstalling this history module can remove the models and historical
 records it retains. Keep the module installed for as long as that
@@ -113,7 +113,7 @@ Credits
 Authors
 -------
 
-* Bilbonet
+* Jesus Ramiro (Bilbonet)
 
 Contributors
 ------------
