@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tbai_invoice,history read tbai.invoice,model_tbai_invoice,account.group_account_user,1,0,0,0
+access_tbai_invoice_customer,history read tbai.invoice.customer,model_tbai_invoice_customer,account.group_account_user,1,0,0,0
+access_tbai_response,history read tbai.response,model_tbai_response,account.group_account_user,1,0,0,0
+access_tbai_response_message,history read tbai.response.message,model_tbai_response_message,account.group_account_user,1,0,0,0
+access_lroe_chapter,history read lroe.chapter,model_lroe_chapter,account.group_account_user,1,0,0,0
+access_lroe_operation,history read lroe.operation,model_lroe_operation,account.group_account_user,1,0,0,0
+access_lroe_operation_response,history read lroe.operation.response,model_lroe_operation_response,account.group_account_user,1,0,0,0
+access_lroe_operation_response_line,history read lroe.operation.response.line,model_lroe_operation_response_line,account.group_account_user,1,0,0,0
