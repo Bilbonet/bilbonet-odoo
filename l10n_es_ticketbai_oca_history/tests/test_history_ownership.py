@@ -2,69 +2,45 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 from odoo.tests.common import TransactionCase
 
-from ..hooks import HISTORY_CLASSES, MODULE
 
-
-class TestHistoryOwnership(TransactionCase):
-    def test_preserved_models_and_fields_have_history_owners(self):
-        data = self.env["ir.model.data"]
-        for cls in HISTORY_CLASSES:
-            model = self.env["ir.model"]._get(cls._name)
-            self.assertTrue(model, cls._name)
-            self.assertTrue(
-                data.search_count(
-                    [
-                        ("module", "=", MODULE),
-                        ("model", "=", "ir.model"),
-                        ("res_id", "=", model.id),
-                    ]
-                ),
-                cls._name,
-            )
-            names = {field.name for field in cls._field_definitions}
-            for field in model.field_id.filtered(
-                lambda f, names=names: f.name in names
-            ):
-                self.assertTrue(
-                    data.search_count(
-                        [
-                            ("module", "=", MODULE),
-                            ("model", "=", "ir.model.fields"),
-                            ("res_id", "=", field.id),
-                        ]
-                    ),
-                    f"{cls._name}.{field.name}",
-                )
-
-    def test_invoice_operation_relation_has_history_owner(self):
-        self.assertTrue(
-            self.env["ir.model.relation"].search_count(
-                [
-                    ("module.name", "=", MODULE),
-                    ("name", "=", "account_invoice_lroe_operation_rel"),
-                ]
-            )
+class TestHistorySecurity(TransactionCase):
+    def test_accounting_access_is_read_only(self):
+        models = (
+            "tbai.invoice",
+            "tbai.invoice.customer",
+            "tbai.response",
+            "tbai.response.message",
+            "lroe.chapter",
+            "lroe.operation",
+            "lroe.operation.response",
+            "lroe.operation.response.line",
         )
-
-    def test_selection_values_have_history_owners(self):
-        data = self.env["ir.model.data"]
-        owned_field_ids = data.search(
-            [("module", "=", MODULE), ("model", "=", "ir.model.fields")]
-        ).mapped("res_id")
-        fields = self.env["ir.model.fields"].search(
-            [("id", "in", owned_field_ids), ("ttype", "=", "selection")]
-        )
-        selections = self.env["ir.model.fields.selection"].search(
-            [("field_id", "in", fields.ids)]
-        )
-        for selection in selections:
-            self.assertTrue(
-                data.search_count(
-                    [
-                        ("module", "=", MODULE),
-                        ("model", "=", "ir.model.fields.selection"),
-                        ("res_id", "=", selection.id),
-                    ]
-                ),
-                f"{selection.field_id.model}.{selection.field_id.name}={selection.value}",
+        group = self.env.ref("account.group_account_user")
+        for model in models:
+            access = self.env.ref(
+                "l10n_es_ticketbai_oca_history.access_" + model.replace(".", "_")
             )
+            self.assertEqual(access.model_id.model, model)
+            self.assertEqual(access.group_id, group)
+            self.assertTrue(access.perm_read)
+            self.assertFalse(
+                access.perm_write or access.perm_create or access.perm_unlink
+            )
+
+    def test_company_rules_are_global(self):
+        models = (
+            "tbai.invoice",
+            "tbai.invoice.customer",
+            "tbai.response",
+            "tbai.response.message",
+            "lroe.operation",
+            "lroe.operation.response",
+            "lroe.operation.response.line",
+        )
+        for model in models:
+            rule = self.env.ref(
+                "l10n_es_ticketbai_oca_history.rule_" + model.replace(".", "_")
+            )
+            self.assertEqual(rule.model_id.model, model)
+            self.assertFalse(rule.groups)
+            self.assertIn("company_ids", rule.domain_force)

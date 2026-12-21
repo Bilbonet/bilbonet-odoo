@@ -2,14 +2,10 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 from odoo import fields, models
 
-from .history_mixin import HistoricalModel
-
 
 class TicketBAICustomer(models.Model):
     _name = "tbai.invoice.customer"
     _description = "Historical TicketBAI recipient"
-    _history_source = "l10n_es_ticketbai_api"
-    _build_model = HistoricalModel.__dict__["_build_model"]
 
     tbai_invoice_id = fields.Many2one("tbai.invoice", ondelete="cascade")
     name = fields.Char()

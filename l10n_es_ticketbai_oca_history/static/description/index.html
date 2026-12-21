@@ -405,26 +405,24 @@ Only for development or testing purpose, do not use in production.
 </div>
 <div class="section" id="installation">
 <h1><a class="toc-backref" href="#toc-entry-1">Installation</a></h1>
-<p>Install this module <strong>before</strong> uninstalling the original TicketBAI
-modules. Installing it after the original modules have already been
-removed cannot recover records or files that were deleted during their
-uninstallation.</p>
+<p>In Odoo 16, install the history module before uninstalling the original
+TicketBAI modules. Once records or files have been deleted, installing
+the history module cannot recover them.</p>
 <p>The module depends on Accounting and Point of Sale to retain references
 to accounting invoices and point of sale orders. The original TicketBAI
 modules are not permanent dependencies of the history module.</p>
-<p>Before applying this transition to a production database:</p>
+<p>Before migrating a database containing this history to Odoo 18:</p>
 <ol class="arabic simple">
 <li>Back up the database and its filestore.</li>
-<li>Install this module on a copy of the database with a corresponding
-copy of the filestore, while the original TicketBAI modules are still
-installed.</li>
-<li>Uninstall the original modules on the copy, review the uninstallation
-log, and check that representative invoices, operations, responses,
+<li>Run the migration on a copy of the database with a corresponding copy
+of the filestore, following the migration procedure for each Odoo
+version.</li>
+<li>Check that representative invoices, operations, responses, relations,
 and files are accessible in the history views.</li>
 </ol>
-<p>Reinstalling the original TicketBAI modules while this module is
-installed is not supported. This version targets Odoo 16 and requires
-separate review for other major versions.</p>
+<p>This version targets Odoo 18 and does not provide coexistence with the
+original OCA TicketBAI modules. The transition and retained data must be
+verified on an isolated database before use in production.</p>
 <p>Uninstalling this history module can remove the models and historical
 records it retains. Keep the module installed for as long as that
 history is needed.</p>

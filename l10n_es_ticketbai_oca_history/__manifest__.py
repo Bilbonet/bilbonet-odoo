@@ -12,9 +12,10 @@
     "license": "AGPL-3",
     "depends": ["account", "point_of_sale"],
     "data": [
+        "security/ir.model.access.csv",
+        "security/history_rules.xml",
         "views/ticketbai_invoice_views.xml",
         "views/lroe_operation_views.xml",
         "views/menu_views.xml",
     ],
-    "post_init_hook": "post_init_hook",
 }

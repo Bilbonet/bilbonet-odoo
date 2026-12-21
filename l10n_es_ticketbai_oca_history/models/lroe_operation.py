@@ -2,14 +2,10 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 from odoo import fields, models
 
-from .history_mixin import HistoricalModel
-
 
 class LROEChapter(models.Model):
     _name = "lroe.chapter"
     _description = "Historical LROE chapter"
-    _history_source = "l10n_es_ticketbai_api_batuz"
-    _build_model = HistoricalModel.__dict__["_build_model"]
     name = fields.Char()
     code = fields.Char()
     model = fields.Selection([("240", "LROE PJ 240"), ("140", "LROE PF 140")])
@@ -19,8 +15,6 @@ class LROEChapter(models.Model):
 class LROEOperation(models.Model):
     _name = "lroe.operation"
     _description = "Historical LROE operation"
-    _history_source = "l10n_es_ticketbai_api_batuz"
-    _build_model = HistoricalModel.__dict__["_build_model"]
     _order = "id desc"
     name = fields.Char()
     company_id = fields.Many2one("res.company")

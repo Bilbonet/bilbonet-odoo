@@ -2,10 +2,10 @@
 
 ## Propósito y límites
 
-Conservar para consulta registros esenciales de TicketBAI y BATUZ/LROE tras la retirada
-de los addons originales de OCA. Los registros permanecen en sus modelos y tablas
-originales. El módulo no conserva todos los campos operativos ni ofrece los flujos
-originales de envío.
+En Odoo 18, conservar para consulta registros esenciales de TicketBAI y BATUZ/LROE tras
+la retirada de los addons originales de OCA. Los registros permanecen en sus modelos y
+tablas originales. El módulo no conserva todos los campos operativos ni ofrece los
+flujos originales de envío.
 
 ## Acceso y consulta
 
@@ -16,10 +16,11 @@ permisos de lectura se conceden al grupo de usuarios contables.
 
 ## Restricciones de datos y actualización
 
-El módulo depende de `account` y `point_of_sale`. Debe instalarse antes de retirar los
-módulos originales; una instalación posterior no recupera los datos eliminados. La
-reinstalación de los addons originales con este módulo instalado no está soportada.
-Desinstalar el histórico puede eliminar los datos conservados.
+El módulo depende de `account` y `point_of_sale`. En Odoo 16 debe instalarse antes de
+retirar los módulos originales; una instalación posterior no recupera los datos
+eliminados. La versión 18 conserva los modelos históricos sin contemplar coexistencia
+con los addons originales. Desinstalar el histórico puede eliminar los datos
+conservados.
 
 La conservación utiliza metadatos de modelos, campos y valores de selección, la relación
 entre facturas y operaciones y adjuntos binarios. La transición debe comprobarse con una
@@ -27,6 +28,6 @@ copia aislada de la base de datos y su filestore antes de aplicarla en producci�
 
 ## Riesgos y áreas sensibles
 
-La coexistencia con los addons originales depende de la construcción del registro de
-Odoo. La conservación efectiva de registros, relaciones, estados y adjuntos requiere
-comprobación funcional; la lectura del código no acredita su resultado.
+La conservación efectiva durante la migración de registros, relaciones, estados,
+permisos y adjuntos requiere comprobación funcional; la lectura del código no acredita
+su resultado.
