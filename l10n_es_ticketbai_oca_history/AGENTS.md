@@ -11,6 +11,8 @@ tables and does not provide submission workflows.
 - `hooks.py` claims ownership of selected model and field metadata, selection values,
   LROE chapters, and the invoice-operation relation. Preserve this ownership and model
   registration order when changing the historical schema.
+- POS order links are retained by `l10n_es_ticketbai_pos_oca_history`; coordinate
+  ownership and installation order with that addon when changing the historical schema.
 - Binary XML fields use attachments. Keep their original model, record, and field
   identities when changing retained data or access.
 - `models/history_mixin.py` uses Odoo 15 registry internals to coexist with the source
