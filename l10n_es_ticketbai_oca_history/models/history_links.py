@@ -8,7 +8,6 @@ class TicketBAIInvoiceLinks(models.Model):
 
     invoice_id = fields.Many2one("account.move")
     cancelled_invoice_id = fields.Many2one("account.move")
-    pos_order_id = fields.Many2one("pos.order")
     lroe_operation_id = fields.Many2one("lroe.operation")
 
 

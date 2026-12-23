@@ -16,10 +16,12 @@ permisos de lectura se conceden al grupo de usuarios contables.
 
 ## Restricciones de datos y actualización
 
-El módulo depende de `account` y `point_of_sale`. Debe instalarse antes de retirar los
-módulos originales; una instalación posterior no recupera los datos eliminados. La
-reinstalación de los addons originales con este módulo instalado no está soportada.
-Desinstalar el histórico puede eliminar los datos conservados.
+El módulo depende de `account`. El complemento `l10n_es_ticketbai_pos_oca_history`
+requiere el módulo principal y `point_of_sale`, y conserva el vínculo con los pedidos de
+POS cuando se necesita. Los módulos de histórico necesarios deben instalarse antes de
+retirar los módulos originales; una instalación posterior no recupera los datos
+eliminados. La reinstalación de los addons originales con este módulo instalado no está
+soportada. Desinstalar el histórico puede eliminar los datos conservados.
 
 La conservación utiliza metadatos de modelos, campos y valores de selección, la relación
 entre facturas y operaciones y adjuntos binarios. La transición debe comprobarse con una

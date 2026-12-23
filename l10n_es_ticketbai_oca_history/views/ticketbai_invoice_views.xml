@@ -42,7 +42,6 @@
             <field name="tbai_identifier" />
             <field name="invoice_id" />
             <field name="cancelled_invoice_id" />
-            <field name="pos_order_id" />
             <field name="lroe_operation_id" />
             <field name="expedition_date" />
             <field name="amount_total" />
