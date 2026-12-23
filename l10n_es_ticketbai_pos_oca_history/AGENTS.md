@@ -1,6 +1,6 @@
 # TicketBAI POS OCA History
 
-This Odoo 15 addon retains the link between historical TicketBAI invoices and point of
+This Odoo 16 addon retains the link between historical TicketBAI invoices and point of
 sale orders. It extends `l10n_es_ticketbai_oca_history` and requires `point_of_sale`,
 but does not depend on the original TicketBAI POS addon.
 
