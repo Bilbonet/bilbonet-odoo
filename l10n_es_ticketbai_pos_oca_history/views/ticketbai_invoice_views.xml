@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-  <record id="view_history_tbai_form_pos" model="ir.ui.view">
-    <field name="name">tbai.invoice.history.form.pos</field>
-    <field name="model">tbai.invoice</field>
-    <field
+    <record id="view_history_tbai_form_pos" model="ir.ui.view">
+        <field name="name">tbai.invoice.history.form.pos</field>
+        <field name="model">tbai.invoice</field>
+        <field
             name="inherit_id"
             ref="l10n_es_ticketbai_oca_history.view_history_tbai_form"
         />
-    <field name="arch" type="xml">
-      <field name="cancelled_invoice_id" position="after">
-        <field name="pos_order_id" />
-      </field>
-    </field>
-  </record>
+        <field name="arch" type="xml">
+            <field name="cancelled_invoice_id" position="after">
+                <field name="pos_order_id" />
+            </field>
+        </field>
+    </record>
 </odoo>
