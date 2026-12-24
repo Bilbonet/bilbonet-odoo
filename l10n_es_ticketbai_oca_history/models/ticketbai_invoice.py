@@ -13,7 +13,6 @@ class TicketBAIInvoice(models.Model):
     previous_tbai_invoice_id = fields.Many2one("tbai.invoice")
     invoice_id = fields.Many2one("account.move")
     cancelled_invoice_id = fields.Many2one("account.move")
-    pos_order_id = fields.Many2one("pos.order")
     lroe_operation_id = fields.Many2one("lroe.operation")
     signature_value = fields.Char()
     tbai_identifier = fields.Char()

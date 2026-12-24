@@ -375,10 +375,11 @@ operations for consultation after the original OCA TicketBAI modules are
 uninstalled. Existing records remain in their original models and
 tables; they are not copied to new historical models.</p>
 <p>The history includes invoice identifiers, recipients, statuses, error
-messages, links to accounting invoices or point of sale orders, and
-available XML files and responses. BATUZ/LROE operations retain their
-links to accounting invoices, chapters, statuses, and available files
-and responses.</p>
+messages, links to accounting invoices, and available XML files and
+responses. The optional TicketBAI POS OCA History module retains links
+to point of sale orders. BATUZ/LROE operations retain their links to
+accounting invoices, chapters, statuses, and available files and
+responses.</p>
 <p>The module provides read-only history views. It does not provide the
 original TicketBAI or BATUZ submission workflows, and it does not
 preserve every operational field or model from the original modules.</p>
@@ -408,9 +409,12 @@ Only for development or testing purpose, do not use in production.
 <p>In Odoo 16, install the history module before uninstalling the original
 TicketBAI modules. Once records or files have been deleted, installing
 the history module cannot recover them.</p>
-<p>The module depends on Accounting and Point of Sale to retain references
-to accounting invoices and point of sale orders. The original TicketBAI
-modules are not permanent dependencies of the history module.</p>
+<p>The module depends on Accounting. To retain point of sale order links,
+use TicketBAI POS OCA History and keep Point of Sale installed. In Odoo
+16, install the POS history addon before removing the original TicketBAI
+POS addon or upgrading an earlier history installation that contains
+these links. The original TicketBAI modules are not dependencies of the
+Odoo 18 history modules.</p>
 <p>Before migrating a database containing this history to Odoo 18:</p>
 <ol class="arabic simple">
 <li>Back up the database and its filestore.</li>
@@ -433,8 +437,9 @@ history is needed.</p>
 TicketBAI</strong> and consult records belonging to their allowed companies.</p>
 <ul class="simple">
 <li>Open <strong>TicketBAI Invoices</strong> to inspect the invoice status, TicketBAI
-identifier, recipients, related accounting invoice or point of sale
-order, available XML, and responses. Open a response to inspect its
+identifier, recipients, related accounting invoice, available XML, and
+responses. When TicketBAI POS OCA History is installed, the related
+point of sale order is also shown. Open a response to inspect its
 messages.</li>
 <li>Open <strong>BATUZ / LROE Operations</strong> to inspect the operation status,
 chapter, related accounting invoices and TicketBAI invoices, available

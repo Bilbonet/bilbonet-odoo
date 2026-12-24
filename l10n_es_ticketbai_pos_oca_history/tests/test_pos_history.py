@@ -1,26 +1,14 @@
 # Copyright 2026 Jesus Ramiro <jesus@bilbonet.net>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+from lxml import etree
+
 from odoo.tests.common import TransactionCase
 
 
 class TestPosHistory(TransactionCase):
-    def test_pos_order_field_is_owned_by_history_addon(self):
-        field = self.env["ir.model.fields"].search(
-            [("model", "=", "tbai.invoice"), ("name", "=", "pos_order_id")]
-        )
-        self.assertEqual(len(field), 1)
-        self.assertEqual(field.relation, "pos.order")
-        owner = self.env.ref(
-            "l10n_es_ticketbai_pos_oca_history."
-            "retained_field_tbai_invoice__pos_order_id"
-        )
-        self.assertEqual(owner, field)
-        self.assertTrue(
-            self.env["ir.model.data"].search_count(
-                [
-                    ("module", "=", "l10n_es_ticketbai_pos_oca_history"),
-                    ("name", "=", "retained_field_tbai_invoice__pos_order_id"),
-                    ("noupdate", "=", True),
-                ]
-            )
-        )
+    def test_pos_order_field_and_history_view(self):
+        field = self.env["tbai.invoice"]._fields["pos_order_id"]
+        self.assertEqual(field.comodel_name, "pos.order")
+        view = self.env["tbai.invoice"].get_view(view_type="form")
+        arch = etree.fromstring(view["arch"])
+        self.assertEqual(len(arch.xpath("//field[@name='pos_order_id']")), 1)

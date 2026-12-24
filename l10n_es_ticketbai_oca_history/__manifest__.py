@@ -3,14 +3,14 @@
 {
     "name": "TicketBAI and BATUZ History",
     "summary": "Preserve TicketBAI and BATUZ records for consultation",
-    "version": "18.0.1.0.0",
+    "version": "18.0.2.0.0",
     "development_status": "Alpha",
     "category": "Accounting/Localizations",
     "website": "https://github.com/bilbonet/bilbonet-odoo",
     "author": "Jesus Ramiro (Bilbonet)",
     "maintainers": ["bilbonet"],
     "license": "AGPL-3",
-    "depends": ["account", "point_of_sale"],
+    "depends": ["account"],
     "data": [
         "security/ir.model.access.csv",
         "security/history_rules.xml",

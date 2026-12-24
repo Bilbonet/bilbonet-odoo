@@ -23,8 +23,8 @@ TicketBAI POS OCA History
 |badge1| |badge2| |badge3|
 
 This module preserves links between historical OCA TicketBAI invoices
-and point of sale orders after the original TicketBAI POS addon is
-uninstalled. It adds the order link to the TicketBAI history form.
+and point of sale orders migrated from an earlier Odoo version. It adds
+the order link to the TicketBAI history form.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -39,20 +39,16 @@ uninstalled. It adds the order link to the TicketBAI history form.
 Installation
 ============
 
-Install this module before uninstalling the original TicketBAI POS
-addon. It is automatically selected when TicketBAI OCA History is
-installed while Point of Sale is already installed, provided this addon
-is available and the apps list is up to date. Verify that it is
-installed before removing the original addon.
+In Odoo 16, install the POS history addon before uninstalling the
+original TicketBAI POS addon or upgrading an earlier history
+installation that contains point of sale links. Keep Point of Sale
+installed to retain those links.
 
-If an earlier version of TicketBAI OCA History is already installed,
-install this module before upgrading it, including when the original
-TicketBAI addons have already been removed. Keep Point of Sale installed
-to retain order links.
-
-Before a production transition, back up the database and filestore and
-verify the installation, removal and resulting links on an isolated
-copy.
+In Odoo 18, this addon is automatically selected when TicketBAI OCA
+History and Point of Sale are installed, provided that it is available
+and the apps list is up to date. Verify the migration and the retained
+links on an isolated copy of the database and filestore before use in
+production.
 
 Usage
 =====

@@ -3,7 +3,7 @@
 {
     "name": "TicketBAI POS OCA History",
     "summary": "Preserve point of sale links in TicketBAI history",
-    "version": "16.0.1.0.0",
+    "version": "18.0.1.0.0",
     "development_status": "Alpha",
     "category": "Accounting/Localizations",
     "website": "https://github.com/bilbonet/bilbonet-odoo",
@@ -13,5 +13,4 @@
     "depends": ["l10n_es_ticketbai_oca_history", "point_of_sale"],
     "data": ["views/ticketbai_invoice_views.xml"],
     "auto_install": True,
-    "post_init_hook": "post_init_hook",
 }

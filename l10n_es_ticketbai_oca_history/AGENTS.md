@@ -11,6 +11,8 @@ submission workflows or coexistence with the original OCA TicketBAI addons.
 - Preserve existing model and field identities, selection values, chapter metadata and
   the invoice-operation relation across upgrades; historical ownership metadata may
   still exist in migrated databases.
+- POS order links are retained by `l10n_es_ticketbai_pos_oca_history`; preserve
+  the field identity and verify installation order during migration.
 - Binary XML fields use attachments. Keep their original model, record, and field
   identities when changing retained data or access.
 - History views are under Accounting configuration; the parent menu restricts navigation

@@ -1,16 +1,14 @@
 # TicketBAI POS OCA History
 
-This Odoo 16 addon retains the link between historical TicketBAI invoices and point of
+This Odoo 18 addon retains the link between historical TicketBAI invoices and point of
 sale orders. It extends `l10n_es_ticketbai_oca_history` and requires `point_of_sale`,
-but does not depend on the original TicketBAI POS addon.
+but does not depend on or coexist with the original TicketBAI POS addon.
 
 ## Retention constraints
 
-- Install this addon before removing the source TicketBAI POS addon. For an existing
-  history installation, install it before upgrading the base history addon. Keep Point
-  of Sale installed while its order links are needed.
-- The installation hook gives this addon ownership of the original field metadata.
-  Preserve that ownership and field identity across changes.
-- Validate coexistence with the source addon, removal and registry reload on an isolated
-  database, and compare representative order links. Follow workspace authorization rules
-  before database operations.
+- In Odoo 16, install the POS history addon before removing the source TicketBAI POS
+  addon or upgrading an earlier history installation containing POS links.
+- Preserve the original `tbai.invoice.pos_order_id` field identity and keep Point of
+  Sale installed while its order links are needed.
+- Verify migration and representative links on an isolated database and filestore.
+  Follow workspace authorization rules before database operations.
