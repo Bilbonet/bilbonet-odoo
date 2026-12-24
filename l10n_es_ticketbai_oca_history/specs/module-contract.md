@@ -16,11 +16,12 @@ permisos de lectura se conceden al grupo de usuarios contables.
 
 ## Restricciones de datos y actualización
 
-El módulo depende de `account` y `point_of_sale`. En Odoo 16 debe instalarse antes de
-retirar los módulos originales; una instalación posterior no recupera los datos
-eliminados. La versión 18 conserva los modelos históricos sin contemplar coexistencia
-con los addons originales. Desinstalar el histórico puede eliminar los datos
-conservados.
+El módulo depende de `account`. El complemento opcional
+`l10n_es_ticketbai_pos_oca_history` requiere `point_of_sale` y conserva los vínculos con
+pedidos POS. En Odoo 16 debe instalarse el histórico antes de retirar los módulos
+originales; una instalación posterior no recupera los datos eliminados. La versión 18
+conserva los modelos históricos sin contemplar coexistencia con los addons originales.
+Desinstalar el histórico puede eliminar los datos conservados.
 
 La conservación utiliza metadatos de modelos, campos y valores de selección, la relación
 entre facturas y operaciones y adjuntos binarios. La transición debe comprobarse con una

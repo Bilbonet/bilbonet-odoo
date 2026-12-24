@@ -2,9 +2,11 @@ In Odoo 16, install the history module before uninstalling the original
 TicketBAI modules. Once records or files have been deleted, installing the
 history module cannot recover them.
 
-The module depends on Accounting and Point of Sale to retain references to
-accounting invoices and point of sale orders. The original TicketBAI modules are
-not permanent dependencies of the history module.
+The module depends on Accounting. To retain point of sale order links, use
+TicketBAI POS OCA History and keep Point of Sale installed. In Odoo 16, install
+the POS history addon before removing the original TicketBAI POS addon or
+upgrading an earlier history installation that contains these links. The original
+TicketBAI modules are not dependencies of the Odoo 18 history modules.
 
 Before migrating a database containing this history to Odoo 18:
 
