@@ -9,6 +9,10 @@ TicketBAI POS OCA History module retains links to point of sale orders.
 BATUZ/LROE operations retain their links to accounting invoices, chapters,
 statuses, and available files and responses.
 
+The LROE history brings related invoices, submission responses, and available
+files together so users can consult the records after the sending modules have
+been removed.
+
 The module provides read-only history views. It does not provide the original
 TicketBAI or BATUZ submission workflows, and it does not preserve every
 operational field or model from the original modules.
