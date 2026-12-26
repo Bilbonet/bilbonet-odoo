@@ -370,16 +370,20 @@ ul.auto-toc {
 !! source digest: sha256:7f6fdc89c0b5aabfdb109874715a60f07fc2532afeae18fbce5c71035fac184a
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Alpha" src="https://img.shields.io/badge/maturity-Alpha-red.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/bilbonet-odoo/bilbonet-odoo/tree/18.0/l10n_es_ticketbai_oca_history"><img alt="bilbonet-odoo/bilbonet-odoo" src="https://img.shields.io/badge/github-bilbonet--odoo%2Fbilbonet--odoo-lightgray.png?logo=github" /></a></p>
-<p>This module preserves essential TicketBAI invoices and BATUZ/LROE
-operations for consultation after the original OCA TicketBAI modules are
-uninstalled. Existing records remain in their original models and
-tables; they are not copied to new historical models.</p>
+<p>This module provides consultation of essential TicketBAI invoices and
+BATUZ/LROE operations retained before the original OCA TicketBAI modules
+were uninstalled in Odoo 16 and subsequently migrated to Odoo 18.
+Existing records remain in their original models and tables; they are
+not copied to new historical models.</p>
 <p>The history includes invoice identifiers, recipients, statuses, error
 messages, links to accounting invoices, and available XML files and
 responses. The optional TicketBAI POS OCA History module retains links
 to point of sale orders. BATUZ/LROE operations retain their links to
 accounting invoices, chapters, statuses, and available files and
 responses.</p>
+<p>The LROE history brings related invoices, submission responses, and
+available files together so users can consult the records after the
+sending modules have been removed.</p>
 <p>The module provides read-only history views. It does not provide the
 original TicketBAI or BATUZ submission workflows, and it does not
 preserve every operational field or model from the original modules.</p>
@@ -442,11 +446,15 @@ responses. When TicketBAI POS OCA History is installed, the related
 point of sale order is also shown. Open a response to inspect its
 messages.</li>
 <li>Open <strong>BATUZ / LROE Operations</strong> to inspect the operation status,
-chapter, related accounting invoices and TicketBAI invoices, available
-files, and responses. Open a response to inspect its response lines.</li>
-<li>Use <strong>Attachments</strong> on either form to open ordinary attachments linked
-to the record. Binary fields on the forms provide the corresponding
-available files.</li>
+chapter, related invoices, available files, and responses. The
+accounting invoice list shows the contact and amounts; use the icon on
+a row to open the invoice. Accounting and TicketBAI invoice lists are
+shown when they contain records. The response list shows its status
+and LROE registration details; open a response to inspect its XML file
+and response lines.</li>
+<li>Use <strong>Attachments</strong> on the TicketBAI invoice form to open ordinary
+attachments linked to the record. Binary fields provide the
+corresponding available files.</li>
 </ul>
 <p>The history views do not provide actions to create, edit, delete, or
 send TicketBAI invoices or LROE operations.</p>

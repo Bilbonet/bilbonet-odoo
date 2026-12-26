@@ -1,3 +1,4 @@
+from . import account_move
 from . import ticketbai_invoice
 from . import ticketbai_invoice_customer
 from . import ticketbai_response
