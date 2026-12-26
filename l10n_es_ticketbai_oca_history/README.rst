@@ -34,6 +34,10 @@ to point of sale orders. BATUZ/LROE operations retain their links to
 accounting invoices, chapters, statuses, and available files and
 responses.
 
+The LROE history brings related invoices, submission responses, and
+available files together so users can consult the records after the
+sending modules have been removed.
+
 The module provides read-only history views. It does not provide the
 original TicketBAI or BATUZ submission workflows, and it does not
 preserve every operational field or model from the original modules.
@@ -102,11 +106,15 @@ TicketBAI** and consult records belonging to their allowed companies.
   point of sale order is also shown. Open a response to inspect its
   messages.
 - Open **BATUZ / LROE Operations** to inspect the operation status,
-  chapter, related accounting invoices and TicketBAI invoices, available
-  files, and responses. Open a response to inspect its response lines.
-- Use **Attachments** on either form to open ordinary attachments linked
-  to the record. Binary fields on the forms provide the corresponding
-  available files.
+  chapter, related invoices, available files, and responses. The
+  accounting invoice list shows the contact and amounts; use the icon on
+  a row to open the invoice. Accounting and TicketBAI invoice lists are
+  shown when they contain records. The response list shows its status
+  and LROE registration details; open a response to inspect its XML file
+  and response lines.
+- Use **Attachments** on the TicketBAI invoice form to open ordinary
+  attachments linked to the record. Binary fields provide the
+  corresponding available files.
 
 The history views do not provide actions to create, edit, delete, or
 send TicketBAI invoices or LROE operations.
