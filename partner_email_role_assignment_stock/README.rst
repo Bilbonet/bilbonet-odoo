@@ -53,6 +53,25 @@ Configuration
 
 No extra configuration is needed for standard usage.
 
+For a custom email template based on the ``stock.picking`` model, set
+its ``partner_to`` field (Recipients/Partners, available in developer
+mode) to:
+
+.. code:: jinja
+
+   {{ ','.join(map(str, object.partner_id.get_picking_mail_recipients().ids)) or object.partner_id.email and object.partner_id.id or object.partner_id.parent_id.id }}
+
+The expression returns a comma-separated list of partner IDs, not email
+addresses. It includes the marked delivery contact and marked contacts
+directly under the delivery contact or its parent, without duplicates.
+If none are marked, it uses the delivery contact if it has an email
+address, or its parent otherwise. This fallback does not guarantee that
+the parent has an email.
+
+Check the recipients in the email composer before sending. Existing or
+custom templates may need to be updated separately; verify their
+``partner_to`` field after upgrading the module.
+
 Usage
 =====
 
@@ -67,6 +86,10 @@ To use this module, you need to:
 - Send a delivery order by email with the standard *Send by Email*
   action. The stock delivery template will include the marked picking
   contacts in ``partner_to``.
+
+For a delivery address, recipients include the address itself if marked,
+its marked child contacts, and the marked child contacts of its parent.
+A contact is included only once.
 
 If no picking recipients are configured, the template falls back to the
 picking partner when it has an email address, or to its parent partner

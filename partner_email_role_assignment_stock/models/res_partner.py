@@ -16,17 +16,12 @@ class ResPartner(models.Model):
         domain=[("used_address_picking", "=", True)],
     )
 
-    def write(self, vals):
-        partners = super().write(vals)
-        if "used_address_picking" in vals and "name" not in vals:
-            for partner in self:
-                partner.write({"name": partner.name})
-                partner._get_name()
-        return partners
-
-    def _get_name(self):
-        """Display picking email contacts by their email address instead of name."""
-        name = super()._get_name()
-        if self.email and self.used_address_picking:
-            name = self.email
-        return name
+    def get_picking_mail_recipients(self):
+        """Return picking recipients on this contact and its parent level."""
+        if not self:
+            return self
+        self.ensure_one()
+        recipients = self.mail_addresses_picking | self.parent_id.mail_addresses_picking
+        if self.used_address_picking:
+            recipients |= self
+        return recipients
