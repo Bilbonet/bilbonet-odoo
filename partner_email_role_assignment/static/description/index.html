@@ -404,6 +404,27 @@ addresses.</p>
 <div class="section" id="configuration">
 <h1><a class="toc-backref" href="#toc-entry-3">Configuration</a></h1>
 <p>No extra configuration is needed for standard usage.</p>
+<p>For a custom email template, set its <tt class="docutils literal">partner_to</tt> field
+(Recipients/Partners, available in developer mode) to the expression for
+its model and role.</p>
+<p>For sales templates based on <tt class="docutils literal">sale.order</tt>:</p>
+<pre class="code jinja literal-block">
+<span class="cp">{{</span> <span class="s1">','</span><span class="nv">.join</span><span class="o">(</span><span class="nv">map</span><span class="o">(</span><span class="nv">str</span><span class="o">,</span> <span class="nv">object.partner_id.mail_addresses_sale.ids</span><span class="o">))</span> <span class="k">or</span> <span class="nv">object.partner_id.id</span> <span class="cp">}}</span>
+</pre>
+<p>For invoice templates based on <tt class="docutils literal">account.move</tt>:</p>
+<pre class="code jinja literal-block">
+<span class="cp">{{</span> <span class="s1">','</span><span class="nv">.join</span><span class="o">(</span><span class="nv">map</span><span class="o">(</span><span class="nv">str</span><span class="o">,</span> <span class="nv">object.partner_id.mail_addresses_invoice.ids</span><span class="o">))</span> <span class="k">or</span> <span class="nv">object.partner_id.id</span> <span class="cp">}}</span>
+</pre>
+<p>The expression returns a comma-separated list of partner IDs, not email
+addresses. It selects the contacts directly under the document’s partner
+that are marked for the corresponding role. If none are marked, it uses
+the document’s partner instead; this fallback does not guarantee that
+the partner has an email address. The document’s partner is not
+automatically included when marked contacts are found.</p>
+<p>These expressions are also applied to the standard sales quotation,
+sales confirmation, and invoice templates. Existing or custom templates
+may need to be updated separately. Check the recipients in the email
+composer before sending.</p>
 </div>
 <div class="section" id="usage">
 <h1><a class="toc-backref" href="#toc-entry-4">Usage</a></h1>
@@ -415,18 +436,8 @@ form, two checkboxes let you mark the email as used for <strong>sales</strong> o
 <p>Marked contacts are automatically listed under the <strong>Email Addresses</strong>
 tab in their respective sections and are included by default when
 sending sales or invoice-related emails.</p>
-<p>To use these role-based recipients in a mail template, add the
-corresponding expression to the <tt class="docutils literal">partner_to</tt> field of the template.</p>
-<p>For sales templates, use:</p>
-<p><tt class="docutils literal">{{ <span class="pre">','.join(map(str,</span> object.partner_id.mail_addresses_sale.ids)) or object.partner_id.id }}</tt></p>
-<p>For invoice templates, use:</p>
-<p><tt class="docutils literal">{{ <span class="pre">','.join(map(str,</span> object.partner_id.mail_addresses_invoice.ids)) or object.partner_id.id }}</tt></p>
-<p>If no role-based recipients are configured, the template falls back to
-the main partner.</p>
-<p>This module already applies that change to the default templates
-<tt class="docutils literal">sale.email_template_edi_sale</tt>,
-<tt class="docutils literal">sale.mail_template_sale_confirmation</tt>, and
-<tt class="docutils literal">account.email_template_edi_invoice</tt>.</p>
+<p>For custom email templates, see the expressions in the configuration
+section.</p>
 <p><img alt="Multi Mail Partner Fomr" src="https://raw.githubusercontent.com/Bilbonet/bilbonet-odoo/16.0/partner_email_role_assignment/static/description/partner_form.png" /></p>
 </div>
 <div class="section" id="known-issues-roadmap">

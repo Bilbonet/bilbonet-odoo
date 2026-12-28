@@ -47,6 +47,34 @@ Configuration
 
 No extra configuration is needed for standard usage.
 
+For a custom email template, set its ``partner_to`` field
+(Recipients/Partners, available in developer mode) to the expression for
+its model and role.
+
+For sales templates based on ``sale.order``:
+
+.. code:: jinja
+
+   {{ ','.join(map(str, object.partner_id.mail_addresses_sale.ids)) or object.partner_id.id }}
+
+For invoice templates based on ``account.move``:
+
+.. code:: jinja
+
+   {{ ','.join(map(str, object.partner_id.mail_addresses_invoice.ids)) or object.partner_id.id }}
+
+The expression returns a comma-separated list of partner IDs, not email
+addresses. It selects the contacts directly under the document's partner
+that are marked for the corresponding role. If none are marked, it uses
+the document's partner instead; this fallback does not guarantee that
+the partner has an email address. The document's partner is not
+automatically included when marked contacts are found.
+
+These expressions are also applied to the standard sales quotation,
+sales confirmation, and invoice templates. Existing or custom templates
+may need to be updated separately. Check the recipients in the email
+composer before sending.
+
 Usage
 =====
 
@@ -61,24 +89,8 @@ Marked contacts are automatically listed under the **Email Addresses**
 tab in their respective sections and are included by default when
 sending sales or invoice-related emails.
 
-To use these role-based recipients in a mail template, add the
-corresponding expression to the ``partner_to`` field of the template.
-
-For sales templates, use:
-
-``{{ ','.join(map(str, object.partner_id.mail_addresses_sale.ids)) or object.partner_id.id }}``
-
-For invoice templates, use:
-
-``{{ ','.join(map(str, object.partner_id.mail_addresses_invoice.ids)) or object.partner_id.id }}``
-
-If no role-based recipients are configured, the template falls back to
-the main partner.
-
-This module already applies that change to the default templates
-``sale.email_template_edi_sale``,
-``sale.mail_template_sale_confirmation``, and
-``account.email_template_edi_invoice``.
+For custom email templates, see the expressions in the configuration
+section.
 
 |Multi Mail Partner Fomr|
 

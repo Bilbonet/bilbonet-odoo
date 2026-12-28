@@ -3,7 +3,7 @@
      License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html).-->
 <odoo noupdate="1">
     <!--
-    Extend email templates to include partner role-based email recipients.
+    Sales quotation email: use contacts marked for sales.
     -->
     <function name="write" model="ir.model.data">
         <function name="search" model="ir.model.data">
@@ -27,6 +27,7 @@
         <value eval="{'noupdate': True}" />
     </function>
 
+    <!-- Sales order confirmation email: use contacts marked for sales. -->
     <function name="write" model="ir.model.data">
         <function name="search" model="ir.model.data">
             <value
@@ -49,6 +50,7 @@
         <value eval="{'noupdate': True}" />
     </function>
 
+    <!-- Invoice email: use contacts marked for invoicing. -->
     <function name="write" model="ir.model.data">
         <function name="search" model="ir.model.data">
             <value

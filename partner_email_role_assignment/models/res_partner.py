@@ -24,26 +24,3 @@ class Partner(models.Model):
         string="Mails for invoice",
         domain=[("used_address_invoice", "=", True)],
     )
-
-    def write(self, vals):
-        partners = super().write(vals)
-        if (
-            "used_address_sale" in vals
-            or "used_address_invoice" in vals
-            and "name" not in vals
-        ):
-            for partner in self:
-                partner.write(
-                    {
-                        "name": partner.name,
-                    }
-                )
-                partner._get_name()
-        return partners
-
-    def _get_name(self):
-        """Display role-based email contacts by their email address instead of name."""
-        name = super()._get_name()
-        if self.email and (self.used_address_sale or self.used_address_invoice):
-            name = self.email
-        return name
