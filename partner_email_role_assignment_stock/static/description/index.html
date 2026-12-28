@@ -409,6 +409,21 @@ contacts.</p>
 <div class="section" id="configuration">
 <h1><a class="toc-backref" href="#toc-entry-3">Configuration</a></h1>
 <p>No extra configuration is needed for standard usage.</p>
+<p>For a custom email template based on the <tt class="docutils literal">stock.picking</tt> model, set
+its <tt class="docutils literal">partner_to</tt> field (Recipients/Partners, available in developer
+mode) to:</p>
+<pre class="code jinja literal-block">
+<span class="cp">{{</span> <span class="s1">','</span><span class="nv">.join</span><span class="o">(</span><span class="nv">map</span><span class="o">(</span><span class="nv">str</span><span class="o">,</span> <span class="nv">object.partner_id.get_picking_mail_recipients</span><span class="o">()</span><span class="nv">.ids</span><span class="o">))</span> <span class="k">or</span> <span class="nv">object.partner_id.email</span> <span class="k">and</span> <span class="nv">object.partner_id.id</span> <span class="k">or</span> <span class="nv">object.partner_id.parent_id.id</span> <span class="cp">}}</span>
+</pre>
+<p>The expression returns a comma-separated list of partner IDs, not email
+addresses. It includes the marked delivery contact and marked contacts
+directly under the delivery contact or its parent, without duplicates.
+If none are marked, it uses the delivery contact if it has an email
+address, or its parent otherwise. This fallback does not guarantee that
+the parent has an email.</p>
+<p>Check the recipients in the email composer before sending. Existing or
+custom templates may need to be updated separately; verify their
+<tt class="docutils literal">partner_to</tt> field after upgrading the module.</p>
 </div>
 <div class="section" id="usage">
 <h1><a class="toc-backref" href="#toc-entry-4">Usage</a></h1>
@@ -424,6 +439,9 @@ like mail for picking</em>.</li>
 action. The stock delivery template will include the marked picking
 contacts in <tt class="docutils literal">partner_to</tt>.</li>
 </ul>
+<p>For a delivery address, recipients include the address itself if marked,
+its marked child contacts, and the marked child contacts of its parent.
+A contact is included only once.</p>
 <p>If no picking recipients are configured, the template falls back to the
 picking partner when it has an email address, or to its parent partner
 otherwise.</p>
