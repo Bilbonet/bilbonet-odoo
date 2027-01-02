@@ -13,12 +13,12 @@ Product Category Agent Commission OCA
 .. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png
     :target: https://odoo-community.org/page/development-status
     :alt: Alpha
-.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
-.. |badge3| image:: https://img.shields.io/badge/github-bilbonet--odoo%2Fbilbonet--odoo-lightgray.png?logo=github
-    :target: https://github.com/bilbonet-odoo/bilbonet-odoo/tree/18.0/product_category_agent_commission_oca
-    :alt: bilbonet-odoo/bilbonet-odoo
+.. |badge3| image:: https://img.shields.io/badge/github-bilbonet%2Fbilbonet--odoo-lightgray.png?logo=github
+    :target: https://github.com/bilbonet/bilbonet-odoo/tree/18.0/product_category_agent_commission_oca
+    :alt: bilbonet/bilbonet-odoo
 
 |badge1| |badge2| |badge3|
 
@@ -113,10 +113,10 @@ Changelog
 Bug Tracker
 ===========
 
-Bugs are tracked on `GitHub Issues <https://github.com/bilbonet-odoo/bilbonet-odoo/issues>`_.
+Bugs are tracked on `GitHub Issues <https://github.com/bilbonet/bilbonet-odoo/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/bilbonet-odoo/bilbonet-odoo/issues/new?body=module:%20product_category_agent_commission_oca%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/bilbonet/bilbonet-odoo/issues/new?body=module:%20product_category_agent_commission_oca%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -151,6 +151,6 @@ Current maintainer:
 
 |maintainer-bilbonet| 
 
-This module is part of the `bilbonet-odoo/bilbonet-odoo <https://github.com/bilbonet-odoo/bilbonet-odoo/tree/18.0/product_category_agent_commission_oca>`_ project on GitHub.
+This module is part of the `bilbonet/bilbonet-odoo <https://github.com/bilbonet/bilbonet-odoo/tree/18.0/product_category_agent_commission_oca>`_ project on GitHub.
 
 You are welcome to contribute.
