@@ -22,17 +22,11 @@ Odoo TicketBAI Customizations
 
 |badge1| |badge2| |badge3|
 
-This module extends the official ``l10n_es_edi_tbai`` module with two
-TicketBAI-specific adjustments.
-
-When the TicketBAI invoice payload contains a ``NoSujeta`` section with
-``ImportePorArticulos7_14_Otros``, the module forces the
-``nosujeto_causa`` value to ``OT`` instead of the default code inherited
-from the base implementation.
-
-It also prevents TicketBAI XML EDI documents (format ``es_tbai``) from
-being added automatically as attachments in the ``Send & Print`` email
-wizard.
+Choose per customer and company whether the TicketBAI XML is
+automatically attached when sending an invoice by email. The default is
+not to attach it. This preference does not change the TicketBAI
+submission to the tax authority or the handling of other electronic
+invoice formats.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -47,11 +41,9 @@ wizard.
 Use Cases / Context
 ===================
 
-The module centralizes Bilbonet-specific adjustments on top of the
-official TicketBAI implementation without forking the upstream module.
-The current customizations correct the exported ``NoSujeta`` cause in a
-specific TicketBAI scenario and avoid attaching the generated TicketBAI
-XML in outgoing invoice emails.
+The module extends the official TicketBAI implementation without
+changing its tax authority submission process. The email preference
+applies to the commercial partner and is specific to the active company.
 
 Installation
 ============
@@ -66,25 +58,24 @@ No extra configuration is needed for standard usage.
 Usage
 =====
 
-To use the ``NoSujeta`` cause adjustment, post a TicketBAI invoice whose
-generated values include ``ImportePorArticulos7_14_Otros`` in the
-``NoSujeta`` section. The module changes the exported TicketBAI cause
-code to ``OT`` automatically during XML generation.
+On the customer's Accounting tab, enable **Attach TicketBAI XML to
+invoice emails** to include the TicketBAI XML automatically. Leave it
+disabled to omit that XML from automatic invoice email attachments. The
+setting is shared by the commercial partner's contacts and is specific
+to the active company.
 
-To use the email attachment adjustment, open ``Send & Print`` from a
-TicketBAI invoice. The TicketBAI XML file is no longer added
-automatically to the email attachments.
-
-Known issues / Roadmap
-======================
-
-The module currently has no automated tests. Adding regression tests for
-the ``nosujeto_causa`` override and for the TicketBAI XML exclusion in
-``Send & Print`` would reduce the risk of behavior changes during
-upgrades.
+This preference applies to invoice emails sent individually or in
+batches. It does not prevent manually adding an attachment to an
+individual email.
 
 Changelog
 =========
+
+Version ``18.0.1.0.0``
+
+- Add a per-customer preference for TicketBAI XML invoice email
+  attachments.
+- Remove the version 16 adjustment to the non-taxable operation cause.
 
 Version ``16.0.1.0.0``
 

@@ -3,7 +3,7 @@
 {
     "name": "Odoo TicketBAI Customizations",
     "summary": "Corrections and customizations for the official Odoo TicketBAI module",
-    "version": "16.0.1.0.0",
+    "version": "18.0.1.0.0",
     "development_status": "Alpha",
     "category": "Accounting/Localizations/EDI",
     "website": "https://github.com/bilbonet/bilbonet-odoo",
@@ -13,4 +13,5 @@
     "depends": [
         "l10n_es_edi_tbai",
     ],
+    "data": ["views/res_partner_views.xml"],
 }

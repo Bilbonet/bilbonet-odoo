@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+#. module: l10n_es_edi_tbai_bbn
+#: model:ir.model.fields,field_description:l10n_es_edi_tbai_bbn.field_res_partner__tbai_send_xml
+#: model:ir.model.fields,field_description:l10n_es_edi_tbai_bbn.field_res_users__tbai_send_xml
+msgid "Attach TicketBAI XML to invoice emails"
+msgstr "Adjuntar XML de TicketBAI al correo de la factura"
+
+#. module: l10n_es_edi_tbai_bbn
+#: model:ir.model.fields,help:l10n_es_edi_tbai_bbn.field_res_partner__tbai_send_xml
+#: model:ir.model.fields,help:l10n_es_edi_tbai_bbn.field_res_users__tbai_send_xml
+msgid "Automatically include the TicketBAI XML when emailing invoices. This does not affect reporting to the tax authority."
+msgstr "Incluye automáticamente el XML de TicketBAI al enviar facturas por correo. No afecta al envío a Hacienda."

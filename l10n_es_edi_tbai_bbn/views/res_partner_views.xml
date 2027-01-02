@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_partner_view_form_tbai_send_xml" model="ir.ui.view">
+        <field name="name">res.partner.form.tbai.send.xml</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form" />
+        <field name="arch" type="xml">
+            <field name="invoice_sending_method" position="after">
+                <field name="tbai_send_xml" />
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,1 +1,3 @@
-The module centralizes Bilbonet-specific adjustments on top of the official TicketBAI implementation without forking the upstream module. The current customizations correct the exported ``NoSujeta`` cause in a specific TicketBAI scenario and avoid attaching the generated TicketBAI XML in outgoing invoice emails.
+The module extends the official TicketBAI implementation without changing its
+tax authority submission process. The email preference applies to the
+commercial partner and is specific to the active company.
