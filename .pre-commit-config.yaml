@@ -58,7 +58,7 @@ repos:
         args:
           - --addons-dir=.
           - --branch=18.0
-          - --org-name=bilbonet-odoo
+          - --org-name=bilbonet
           - --repo-name=bilbonet-odoo
           - --if-source-changed
           - --keep-source-digest
